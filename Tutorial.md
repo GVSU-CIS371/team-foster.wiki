@@ -85,8 +85,7 @@ Documentation References:
 
 * Video URL - https://youtu.be/OKpX8erjb5s 
 * Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial
-
-- Watch Connectivity -
+<br> Watch Connectivity <br>
 * Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity
 * WCSession - https://developer.apple.com/documentation/watchconnectivity/wcsession
 * WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate
