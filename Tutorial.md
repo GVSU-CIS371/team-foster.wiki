@@ -18,7 +18,7 @@ This tutorial is also packaged with a simple pet management game that shows off 
 
 Check out the video instructions below!
 
-[LINK TO VIDEO]
+[[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s)
 
 Documentation References:
 Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity <br>
