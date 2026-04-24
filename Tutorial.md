@@ -32,6 +32,7 @@ wcs.activate()
 func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: (any Error)?) {
      if let error = error {print("Activation error: \(error)")}
      print("Session Activated")
+}
 ```
 
 Now with that done, we can add our message sending functionality. We can do this using the sendMessage() function which takes a collection of String keys, and Any values. A quick note though, the Any type doesn't mean literally any. Our data getting passed in still has to conform with Property List (plist) values to be sent. You'll also want to be sure that your session is reachable too. As long as you have that put together though you could do something like the following code. As an additional note, a closure can be passed as a reply handler for the response that comes back.
