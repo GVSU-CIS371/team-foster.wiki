@@ -18,9 +18,20 @@ This tutorial is also packaged with a simple pet management game that shows off 
 
 Check out the video instructions below!
 
-[[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s)
+[[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s) <br>
+
+Don't have time to watch the video or want listen to me talk? <br>
+
+Then here's a quick breakdown on how to use the most basic WatchConnectivity feature, sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere it isn't recommended. 
+
+`let session = WCSession.default
+session.delegate = self
+session.activate()
+`
+
 
 Documentation References:
+Video URL - https://youtu.be/OKpX8erjb5s <br>
 Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity <br>
 WidgetKit - https://developer.apple.com/documentation/widgetkit <br> 
 Core Location - https://developer.apple.com/documentation/corelocation <br>
