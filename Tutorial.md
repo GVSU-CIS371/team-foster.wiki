@@ -87,9 +87,9 @@ Documentation References:
 * Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial
 * Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity
 * WCSession - https://developer.apple.com/documentation/watchconnectivity/wcsession
-* WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate <br>
-* WidgetKit - https://developer.apple.com/documentation/widgetkit <br> 
-* Core Location - https://developer.apple.com/documentation/corelocation <br>
-* Core Motion - https://developer.apple.com/documentation/coremotion/ <br>
-* HealthKit - https://developer.apple.com/documentation/healthkit <br>
-* SensorKit -https://developer.apple.com/documentation/sensorkit <br>
+* WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate
+* WidgetKit - https://developer.apple.com/documentation/widgetkit
+* Core Location - https://developer.apple.com/documentation/corelocation
+* Core Motion - https://developer.apple.com/documentation/coremotion/
+* HealthKit - https://developer.apple.com/documentation/healthkit
+* SensorKit -https://developer.apple.com/documentation/sensorkit 
