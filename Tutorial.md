@@ -22,7 +22,7 @@ Check out the video instructions below!
 
 Don't have time to watch the video or want listen to me talk? <br>
 
-Then here's a quick breakdown on how to use the most basic WatchConnectivity feature, sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere it isn't recommended. 
+Here's a quick break on how to use the most basic WatchConnectivity feature, sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere it isn't recommended. 
 
 ```
 let session = WCSession.default
@@ -33,6 +33,19 @@ func session(_ session: WCSession, activationDidCompleteWith activationState: WC
      if let error = error {print("Activation error: \(error)")}
      print("Session Activated")
 ```
+
+Now with that done, we can add our message sending functionality. We can do this using the sendMessage() function which takes a collection of String keys, and Any values. A quick note though, the Any type doesn't mean literally any. Our data getting passed in still has to conform with Property List (plist) values to be sent. As long as you have that put together though you could do something like the following code
+
+```
+let messages = [
+     "event": "alert"
+     "message": "this message is true",
+     "value": true
+]
+```
+
+
+
 
 
 Documentation References:
