@@ -20,21 +20,19 @@ Check out the video instructions below!
 
 [[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s) <br>
 
-Don't have time to watch the video or want listen to me talk? <br>
-
-Here's a quick break on how to use the most basic WatchConnectivity feature, sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere it isn't recommended. 
+Don't have time to watch the video or want listen to me talk? Guess that means I need to work on my marketing. To keep it quick then here,s a quick rundown of how to use one of WatchConnectivity's most basic features; sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere but it isn't recommended due to WatchConnectivity being a singleton.
 
 ```
-let session = WCSession.default
-session.delegate = self
-session.activate()
+let wcs = WCSession.default
+wcs.delegate = self
+wcs.activate()
 
 func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: (any Error)?) {
      if let error = error {print("Activation error: \(error)")}
      print("Session Activated")
 ```
 
-Now with that done, we can add our message sending functionality. We can do this using the sendMessage() function which takes a collection of String keys, and Any values. A quick note though, the Any type doesn't mean literally any. Our data getting passed in still has to conform with Property List (plist) values to be sent. As long as you have that put together though you could do something like the following code
+Now with that done, we can add our message sending functionality. We can do this using the sendMessage() function which takes a collection of String keys, and Any values. A quick note though, the Any type doesn't mean literally any. Our data getting passed in still has to conform with Property List (plist) values to be sent. You'll also want to be sure that your session is reachable too. As long as you have that put together though you could do something like the following code. As an additional note, a closure can be passed as a reply handler for the response that comes back.
 
 ```
 let messages = [
@@ -42,8 +40,31 @@ let messages = [
      "message": "this message is true",
      "value": true
 ]
+
+guard WCSession.isSupported() else { return }
+
+wcs.sendMessage(message)
+
+wcs.sendMessage(message, replyHandler: { reply in
+     print("sendMessage replyHandler")
+     print(reply)
+}) 
 ```
 
+Just like before, we also need to make a delegate function to be our event handler. This will trigger whenever our device receives some communication from its paired partner. Specifically, we need the session() function with the didReceiveMessage parameter to handle our key-value collection. Then inside of there we can decide what to do with our received values. Also, our inclusion of a reply handler will determine whether the function returns a closure or not. The following example takes our key-value collection and then returns a reply using the replyHandler parameter to forward the closure.
+
+```
+func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void){
+     print("MESSAGE DELEGATE")
+
+     let reply = ["event":"reply, "value": "didReceiveMessage session"]
+
+     replyHandler(reply)
+
+    }
+```
+
+There are other ways to pass information from device to the other like using messageData for objects and transferUserInfo and transferFile but this is the most accessible. Which it is pretty simple, right? If you think so you should really check out the video. It's a more in-depth tutorial on how to use messageData and how to incorporate it into a more flexible connection and communication system for actually any data type... Well as long as it's compliant with Codable. The example that goes with the video is a relatively bare template that you could build your next Watch project from. Finally, in a much larger project you can see how the WatchConnectivity framework can be used to connect an Apple Watch to a shared web service that is otherwise unsupported. 
 
 
 
@@ -51,6 +72,8 @@ let messages = [
 Documentation References:
 Video URL - https://youtu.be/OKpX8erjb5s <br>
 Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity <br>
+WCSession - https://developer.apple.com/documentation/watchconnectivity/wcsession <br>
+WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate <br>
 WidgetKit - https://developer.apple.com/documentation/widgetkit <br> 
 Core Location - https://developer.apple.com/documentation/corelocation <br>
 Core Motion - https://developer.apple.com/documentation/coremotion/ <br>
