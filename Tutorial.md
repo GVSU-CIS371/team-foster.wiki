@@ -87,7 +87,7 @@ There are other ways to pass information from device to the other like using mes
 Documentation References:<br>
 -Tutorial <br>
 * Video URL - https://youtu.be/OKpX8erjb5s 
-* Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial
+* Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial/WCTut
 * Pet Project Presentation Video - https://youtu.be/Vx-9YrfzzAk
 * Presentation Slides (the video is better) - https://docs.google.com/presentation/d/1wdoG8GCD7rbQs74r2Wr7ukYxCDS1ch64mishv-AFPeQ/edit?usp=sharing
 
