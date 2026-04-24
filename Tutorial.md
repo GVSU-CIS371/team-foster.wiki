@@ -81,17 +81,17 @@ There are other ways to pass information from device to the other like using mes
 
 
 
-Documentation References:
-
+Documentation References:<br>
+-Tutorial <br>
 * Video URL - https://youtu.be/OKpX8erjb5s 
 * Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial
 
-<br>   Watch Connectivity <br>
+<br>-Watch Connectivity <br>
 * Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity
 * WCSession - https://developer.apple.com/documentation/watchconnectivity/wcsession
 * WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate
 
-<br>  More Tools <br>
+<br>-More Tools <br>
 * WidgetKit - https://developer.apple.com/documentation/widgetkit
 * Core Location - https://developer.apple.com/documentation/corelocation
 * Core Motion - https://developer.apple.com/documentation/coremotion/
