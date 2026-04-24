@@ -20,7 +20,9 @@ Check out the video instructions below!
 
 [[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s) <br>
 
-Don't have time to watch the video or want listen to me talk? Guess that means I need to work on my marketing. To keep it quick then here's a quick rundown of how to use one of Watch Connectivity's most basic features; sending messages. To start, you're going to need to setup a Watch Connectivity session using a WCSession object. Doing this is pretty simple, you'll check that Watch Connectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere but it isn't recommended due to Watch Connectivity being a singleton.
+Don't have time to watch the video or want listen to me talk? <br>
+
+Guess that means I need to keep working on my marketing. Keeping it quick then here's a quick rundown of how to use one of Watch Connectivity's most basic features; sending messages. To start, you're going to need to setup a Watch Connectivity session using a WCSession object. Doing this is pretty simple, you'll check that Watch Connectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere but it isn't recommended due to Watch Connectivity being a singleton.
 
 ```
 let wcs = WCSession.default
