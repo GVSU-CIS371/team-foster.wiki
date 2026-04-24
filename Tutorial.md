@@ -4,7 +4,7 @@ What about from your Apple Watch to your iPhone?
 
 After you follow my tutorial you'll be able to do both!
 
-Introducing the WatchConnectivity framework from Apple!
+Introducing the Watch Connectivity framework from Apple!
 
 An event based framework that uses the delegate pattern to handle incoming events. 
 As an added bonus offer we'll also talk about how to make this into a reusable singleton! <br>
@@ -14,13 +14,13 @@ That's a 3-in-1 for the low price of free!
 
 But wait, there's more!
 
-This tutorial is also packaged with a simple pet management game that shows off the extensibility of the system. Using the WatchConnectivity based connection service from this tutorial, we can keep our Watch up-to-date with the status of our pet from a database that requires an otherwise unsupported API. 
+This tutorial is also packaged with a simple pet management game that shows off the extensibility of the system. Using the Watch Connectivity based connection service from this tutorial, we can keep our Watch up-to-date with the status of our pet from a database that requires an otherwise unsupported API. 
 
 Check out the video instructions below!
 
 [[LINK TO VIDEO]](https://youtu.be/OKpX8erjb5s) <br>
 
-Don't have time to watch the video or want listen to me talk? Guess that means I need to work on my marketing. To keep it quick then here's a quick rundown of how to use one of WatchConnectivity's most basic features; sending messages. To start, you're going to need to setup a WatchConnectivity session using a WCSession object. Doing this is pretty simple, you'll check that WatchConnectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere but it isn't recommended due to WatchConnectivity being a singleton.
+Don't have time to watch the video or want listen to me talk? Guess that means I need to work on my marketing. To keep it quick then here's a quick rundown of how to use one of Watch Connectivity's most basic features; sending messages. To start, you're going to need to setup a Watch Connectivity session using a WCSession object. Doing this is pretty simple, you'll check that Watch Connectivity is supported, set the delegate to the current calling object, and then activate the session. Since, the devices send a communication to each other when this happens, we'll also need to make a delegate function to run when it gets received. This can be done by defining the session() function with the activationDidCompleteWith parameter. There's some example code that does this below. Also, while you could drop this anywhere but it isn't recommended due to Watch Connectivity being a singleton.
 
 ```
 let wcs = WCSession.default
@@ -76,7 +76,7 @@ func session(_ session: WCSession, didReceiveMessage message: [String: Any], rep
 }
 ```
 
-There are other ways to pass information from device to the other like using messageData for objects and transferUserInfo and transferFile but this is the most accessible. Which it is pretty simple, right? If you think so you should really check out the video. It's a more in-depth tutorial on how to use messageData and how to incorporate it into a more flexible connection and communication system for actually any data type... Well as long as it's compliant with Codable. The example that goes with the video is a relatively bare template that you could build your next Watch project from. Finally, in a much larger project you can see how the WatchConnectivity framework can be used to connect an Apple Watch to a shared web service that is otherwise unsupported. 
+There are other ways to pass information from device to the other like using messageData for objects and transferUserInfo and transferFile but this is the most accessible. Which it is pretty simple, right? If you think so you should really check out the video. It's a more in-depth tutorial on how to use messageData and how to incorporate it into a more flexible connection and communication system for actually any data type... Well as long as it's compliant with Codable. The example that goes with the video is a relatively bare template that you could build your next Watch project from. Finally, in a much larger project you can see how the Watch Connectivity framework can be used to connect an Apple Watch to a shared web service that is otherwise unsupported. 
 
 
 
@@ -85,9 +85,13 @@ Documentation References:
 
 * Video URL - https://youtu.be/OKpX8erjb5s 
 * Video Example Code - https://github.com/GVSU-CIS371/team-foster/tree/main/apps/tutorial
+
+- Watch Connectivity -
 * Watch Connectivity - https://developer.apple.com/documentation/WatchConnectivity
 * WCSession - https://developer.apple.com/documentation/watchconnectivity/wcsession
 * WCSessionDelegate - https://developer.apple.com/documentation/watchconnectivity/wcsessiondelegate
+
+- More Tools -
 * WidgetKit - https://developer.apple.com/documentation/widgetkit
 * Core Location - https://developer.apple.com/documentation/corelocation
 * Core Motion - https://developer.apple.com/documentation/coremotion/
