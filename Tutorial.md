@@ -41,10 +41,12 @@ let messages = [
      "value": true
 ]
 
-guard WCSession.isSupported() else { return }
+guard wcs.isReachable() else { return }
 
-wcs.sendMessage(message)
+// fire-and-forget
+wcs.sendMessage(message, replyHandler: nil)
 
+// wait-for-reply
 wcs.sendMessage(message, replyHandler: { reply in
      print("sendMessage replyHandler")
      print(reply)
@@ -54,14 +56,24 @@ wcs.sendMessage(message, replyHandler: { reply in
 Just like before, we also need to make a delegate function to be our event handler. This will trigger whenever our device receives some communication from its paired partner. Specifically, we need the session() function with the didReceiveMessage parameter to handle our key-value collection. Then inside of there we can decide what to do with our received values. Also, our inclusion of a reply handler will determine whether the function returns a closure or not. The following example takes our key-value collection and then returns a reply using the replyHandler parameter to forward the closure.
 
 ```
+// without reply
+func session(_ session: WCSession, didReceiveMessage message: [String: Any]) -> Void){
+     print("MESSAGE DELEGATE")
+     print("RECEIVED: ", message)
+}
+
+// with reply
 func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void){
      print("MESSAGE DELEGATE")
+     print("RECEIVED: ", message)
 
-     let reply = ["event":"reply, "value": "didReceiveMessage session"]
+     let reply = [
+          "event":"reply, 
+          "value": "didReceiveMessage session and reply"
+     ]
 
      replyHandler(reply)
-
-    }
+}
 ```
 
 There are other ways to pass information from device to the other like using messageData for objects and transferUserInfo and transferFile but this is the most accessible. Which it is pretty simple, right? If you think so you should really check out the video. It's a more in-depth tutorial on how to use messageData and how to incorporate it into a more flexible connection and communication system for actually any data type... Well as long as it's compliant with Codable. The example that goes with the video is a relatively bare template that you could build your next Watch project from. Finally, in a much larger project you can see how the WatchConnectivity framework can be used to connect an Apple Watch to a shared web service that is otherwise unsupported. 
